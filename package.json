@@ -13,6 +13,9 @@
     "react": "^19.2.7",
     "react-dom": "^19.2.7"
   },
+  "overrides": {
+    "postcss": "$postcss"
+  },
   "devDependencies": {
     "@netlify/plugin-nextjs": "^5.16.4",
     "@tailwindcss/postcss": "^4.3.1",

@@ -4,6 +4,7 @@ import Features from "@/components/Features";
 import Services from "@/components/Services";
 import Portfolio from "@/components/Portfolio";
 import Testimonials from "@/components/Testimonials";
+import FAQ from "@/components/FAQ";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
@@ -18,6 +19,7 @@ export default function Home() {
       <Services />
       <Portfolio />
       <Testimonials />
+      <FAQ />
       <Contact />
       <Footer />
     </main>

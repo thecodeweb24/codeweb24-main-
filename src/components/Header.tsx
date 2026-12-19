@@ -36,7 +36,7 @@ export default function Header() {
 
           <div className="hidden items-center gap-3 md:flex">
             <ThemeToggle />
-            <Link href="#contact" className="primary-btn text-sm">
+            <Link href="/#contact" className="primary-btn text-sm">
               Get Started
             </Link>
           </div>
@@ -48,6 +48,8 @@ export default function Header() {
               onClick={() => setOpen((value) => !value)}
               className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--panel)] text-[var(--text)]"
               aria-label="Toggle navigation menu"
+              aria-expanded={open}
+              aria-controls="mobile-navigation"
             >
               <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24" aria-hidden="true">
                 {open ? (
@@ -62,7 +64,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <div className="mx-auto mt-3 max-w-7xl rounded-[1.5rem] border border-[var(--line)] bg-[var(--panel)] p-4 shadow-[var(--shadow-soft)] backdrop-blur-xl md:hidden">
+        <div id="mobile-navigation" className="mx-auto mt-3 max-w-7xl rounded-[1.5rem] border border-[var(--line)] bg-[var(--panel)] p-4 shadow-[var(--shadow-soft)] backdrop-blur-xl md:hidden">
           <nav className="space-y-2">
             {navItems.map((item) => (
               <Link
@@ -75,7 +77,7 @@ export default function Header() {
               </Link>
             ))}
             <Link
-              href="#contact"
+              href="/#contact"
               onClick={() => setOpen(false)}
               className="primary-btn mt-2 w-full text-sm"
             >

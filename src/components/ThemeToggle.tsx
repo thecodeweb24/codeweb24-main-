@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem("codeweb24-theme");
@@ -17,7 +16,6 @@ export default function ThemeToggle() {
 
     document.documentElement.setAttribute("data-theme", preferredTheme);
     setTheme(preferredTheme);
-    setMounted(true);
   }, []);
 
   const applyTheme = (nextTheme: "light" | "dark") => {
@@ -26,22 +24,11 @@ export default function ThemeToggle() {
     setTheme(nextTheme);
   };
 
-  if (!mounted) {
-    return (
-      <button
-        type="button"
-        aria-label="Toggle color theme"
-        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--panel)] text-[var(--text)] shadow-[var(--shadow-soft)]"
-      >
-        <span className="sr-only">Toggle theme</span>
-      </button>
-    );
-  }
-
   return (
     <button
       type="button"
       aria-label="Toggle color theme"
+      aria-pressed={theme === "dark"}
       onClick={() => applyTheme(theme === "light" ? "dark" : "light")}
       className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--panel)] text-[var(--text)] shadow-[var(--shadow-soft)] transition-transform duration-200 hover:-translate-y-0.5"
     >

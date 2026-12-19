@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const plans = [
   {
     name: "Starter",
@@ -123,15 +125,16 @@ export default function Pricing() {
                     </li>
                   ))}
                 </ul>
-                <button
-                  className={`w-full py-3 rounded-lg font-medium text-sm transition-all ${
+                <Link
+                  href="/#contact"
+                  className={`block w-full text-center py-3 rounded-lg font-medium text-sm transition-all ${
                     plan.popular
                       ? "bg-blue-accent hover:bg-blue-600 text-white shadow-lg shadow-blue-accent/25"
                       : "border border-white/10 hover:border-blue-accent/40 text-gray-300 hover:text-white"
                   }`}
                 >
                   {plan.cta}
-                </button>
+                </Link>
               </div>
             </div>
           ))}
@@ -238,9 +241,9 @@ export default function Pricing() {
                       </li>
                     ))}
                   </ul>
-                  <button className="w-full py-2.5 rounded-lg border border-white/10 hover:border-blue-accent/40 text-gray-300 hover:text-white text-sm font-medium transition-all">
+                  <Link href="/#contact" className="block w-full text-center py-2.5 rounded-lg border border-white/10 hover:border-blue-accent/40 text-gray-300 hover:text-white text-sm font-medium transition-all">
                     Get Started
-                  </button>
+                  </Link>
                 </div>
               ))}
             </div>

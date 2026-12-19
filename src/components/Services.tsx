@@ -67,7 +67,9 @@ export default function Services() {
               <div className="service-icon" aria-hidden="true">{service.icon}</div>
               <h3>{service.title}</h3>
               <p>{service.desc}</p>
-              <div className="link-row">Learn more →</div>
+              <a href="#contact" className="link-row">
+                Discuss this service →
+              </a>
             </article>
           ))}
         </div>

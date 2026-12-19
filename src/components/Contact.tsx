@@ -35,15 +35,30 @@ export default function Contact() {
     e.preventDefault();
     const form = e.target as HTMLFormElement;
     const data = new FormData(form);
-    const name = data.get("name");
-    const phone = data.get("phone");
-    const service = data.get("service");
-    const message = data.get("message");
-    const state = data.get("state");
-    const countryVal = data.get("country");
+    const name = String(data.get("name") ?? "");
+    const email = String(data.get("email") ?? "");
+    const phone = String(data.get("phone") ?? "");
+    const service = String(data.get("service") ?? "");
+    const message = String(data.get("message") ?? "");
+    const state = String(data.get("state") ?? "");
+    const countryVal = String(data.get("country") ?? "");
+    const text = [
+      "Hi CODEWEB24! I'm interested in your services.",
+      "",
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Phone: ${phone}`,
+      `Country: ${countryVal}`,
+      ...(state ? [`State: ${state}`] : []),
+      `Service: ${service}`,
+      `Message: ${message}`,
+    ].join("\n");
 
-    const text = `Hi CODEWEB24! I'm interested in your services.%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Country:* ${countryVal}${state ? `%0A*State:* ${state}` : ""}%0A*Service:* ${service}%0A*Message:* ${message}`;
-    window.open(`https://wa.me/917567490201?text=${text}`, "_blank");
+    window.open(
+      `https://wa.me/917567490201?${new URLSearchParams({ text }).toString()}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
   };
 
   return (

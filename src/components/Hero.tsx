@@ -28,7 +28,7 @@ export default function Hero() {
             </h1>
 
             <p className="mt-6 max-w-xl text-lg leading-8 text-[var(--muted)] sm:text-xl">
-              We build custom websites, powerful web applications, and digital solutions that help businesses grow.
+              CODEWEB24 builds custom websites, e-commerce experiences, and web applications for businesses in Ahmedabad, across Gujarat and India, and worldwide.
             </p>
 
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
@@ -38,7 +38,7 @@ export default function Hero() {
                   <path d="M5 12h14M13 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </Link>
-              <Link href="#projects" className="secondary-btn">
+              <Link href="/projects" className="secondary-btn">
                 Explore Our Work
               </Link>
             </div>

@@ -1,10 +1,40 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProjectImage from "@/components/ProjectImage";
 import { getProjects } from "@/data/projects";
+import { absoluteUrl } from "@/data/seo";
 
 export const dynamic = "force-dynamic";
+
+const projectsUrl = absoluteUrl("/projects");
+const projectsLogoUrl = absoluteUrl("/codeweb24-logo.png");
+const projectsDescription =
+  "Explore selected website, e-commerce, and web application projects created by CODEWEB24.";
+
+export const metadata: Metadata = {
+  title: "Website Development Projects & Portfolio",
+  description: projectsDescription,
+  alternates: projectsUrl ? { canonical: projectsUrl } : undefined,
+  openGraph: {
+    type: "website",
+    title: "Website Development Projects & Portfolio | CODEWEB24",
+    description: projectsDescription,
+    url: projectsUrl,
+    images: projectsLogoUrl
+      ? [{ url: projectsLogoUrl, alt: "CODEWEB24 logo" }]
+      : undefined,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Website Development Projects & Portfolio | CODEWEB24",
+    description: projectsDescription,
+    images: projectsLogoUrl
+      ? [projectsLogoUrl]
+      : undefined,
+  },
+};
 
 export default async function ProjectsPage() {
   const projects = await getProjects();
@@ -66,7 +96,7 @@ export default async function ProjectsPage() {
                       </a>
                     ) : (
                       <Link href="/#contact" className="inline-flex items-center gap-2 text-sm font-bold text-[var(--accent)]">
-                        View website
+                        Discuss a similar project
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4" aria-hidden="true">
                           <path d="M5 12h14M13 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
