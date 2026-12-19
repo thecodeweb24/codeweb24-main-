@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   if (!home || !projects || !insights || !planningGuide) {
     throw new Error(
-      "The sitemap requires NEXT_PUBLIC_SITE_URL or Netlify's production URL environment variable.",
+      "The sitemap requires NEXT_PUBLIC_SITE_URL or a Netlify/Vercel deployment URL.",
     );
   }
 

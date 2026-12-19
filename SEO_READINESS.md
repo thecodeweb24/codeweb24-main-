@@ -2,7 +2,7 @@
 
 ## Audit snapshot
 
-- The project is a Next.js 15 App Router site deployed through Netlify.
+- The project is a Next.js 15 App Router site deployable through Netlify or Vercel.
 - The public routes in this repository are the homepage (`/`), project listing (`/projects`), insights index (`/insights`), and a website-planning guide. Project data is fetched from the separate CODEWEB24 project portal.
 - The project had shared, generic metadata, no sitemap or robots route, no structured business identity, and an unhelpful default 404 page.
 - There is no confirmed custom production domain, street address, social-profile URL, analytics ID, or Search Console account access in this repository.
@@ -12,7 +12,7 @@
 ## Implemented
 
 - Added distinct titles and descriptions, canonical URLs, Open Graph metadata, and Twitter card metadata for the homepage, projects, insights index, and planning guide.
-- Canonicals and sitemap URLs use `NEXT_PUBLIC_SITE_URL` when supplied, otherwise Netlify's primary `URL`. No guessed custom domain is hard-coded.
+- Canonicals and sitemap URLs use `NEXT_PUBLIC_SITE_URL` when supplied, otherwise Netlify's primary `URL` or Vercel's production/deployment URL. Vercel preview deployments are marked noindex. No guessed custom domain is hard-coded.
 - Added `robots.txt` rules that allow search crawling and `OAI-SearchBot`, while disallowing `GPTBot` and `Google-Extended` model-training crawls. The search and training choices are independent.
 - Added an automatically generated XML sitemap for all four public routes. `lastmod` is intentionally omitted because the repository has no reliable page-update timestamps.
 - Added `Organization`, `WebSite`, and `WebPage` JSON-LD from verified public name, logo, email, phone, and visible service information, plus `Article` and `BreadcrumbList` data for the planning guide. No address, opening hours, social profiles, reviews, or ratings are invented.
@@ -38,7 +38,7 @@ This is an intent-based plan, not a measured keyword-volume or difficulty report
 
 - `npm audit` and `npm audit --omit=dev` report zero vulnerabilities. The compatible Next.js 15 dependency tree resolves PostCSS 8.5.35 throughout.
 - `npx tsc --noEmit` passed.
-- `npm run build` passed on Next.js 15.5.31 with a temporary `.invalid` validation origin; that value is not committed or intended for deployment.
+- `npm run build` passed on Next.js 15.5.31 with simulated Vercel system URL variables. The generated sitemap used the Vercel production URL and contained four absolute URLs.
 - Production route checks returned 200 for `/`, `/projects`, `/insights`, `/insights/business-website-planning`, `/robots.txt`, and `/sitemap.xml`; an unknown route returned 404. The homepage includes its canonical and JSON-LD, and the sitemap contains four URLs.
 - The generated sitemap contained only the four public routes, with absolute URLs.
 - Browser checks confirmed unique page titles/canonicals, parseable JSON-LD, three FAQ entries, no JavaScript page errors, and no horizontal overflow at a 390px mobile viewport.
@@ -47,7 +47,7 @@ This is an intent-based plan, not a measured keyword-volume or difficulty report
 
 ## Owner setup still required
 
-1. Set Netlify's primary site domain to the real canonical HTTPS domain. If Netlify's `URL` is not that domain, set `NEXT_PUBLIC_SITE_URL` to the canonical origin (for example `https://www.your-real-domain.com`) and redeploy. The sitemap intentionally fails a production build if neither value is configured.
+1. Set the Vercel project's production domain to the real canonical HTTPS domain. Vercel's `VERCEL_PROJECT_PRODUCTION_URL` (or `VERCEL_URL`) is used automatically; to use a custom domain explicitly, set `NEXT_PUBLIC_SITE_URL` to its origin (for example `https://www.your-real-domain.com`) in Vercel and redeploy. Netlify's primary `URL` is also supported. The sitemap intentionally fails a production build if no deployment URL is available.
 2. After deployment, open `/robots.txt` and `/sitemap.xml` on the real domain, then add the domain property in Google Search Console and submit `/sitemap.xml`. Confirm the existing Google verification token there.
 3. Add and verify the site in Bing Webmaster Tools; submit its sitemap. IndexNow can be added after the verified domain and key are available.
 4. Add real GA4/GTM IDs only if desired, then configure and test contact/WhatsApp conversion events. No placeholder tracking IDs were added.
