@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 const stats = [
-  { value: "120+", label: "Projects delivered" },
-  { value: "8+", label: "Years building digital products" },
-  { value: "96%", label: "Client retention" },
+  { value: "Web", label: "Responsive websites" },
+  { value: "Shop", label: "E-commerce experiences" },
+  { value: "App", label: "Custom business software" },
 ];
 
 const badges = ["Web Design", "Development", "Software", "Automation"];
@@ -62,7 +62,7 @@ export default function Hero() {
           </div>
 
           <div className="relative">
-            <div className="hero-visual">
+            <div className="hero-visual" aria-label="CODEWEB24 digital project process">
               <div className="window-bar">
                 <div className="window-dots" aria-hidden="true">
                   <span className="window-dot bg-[#ff6048]" />
@@ -76,8 +76,8 @@ export default function Hero() {
                 <div className="dashboard-main">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">Growth dashboard</p>
-                      <h2 className="mt-2 display-font text-4xl text-[var(--text)]">+142%</h2>
+                          <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">Digital project path</p>
+                          <h2 className="mt-2 display-font text-4xl text-[var(--text)]">Build</h2>
                     </div>
                     <span className="rounded-full border border-[var(--line)] bg-[var(--accent-soft)] px-3 py-1 text-[0.62rem] font-bold uppercase tracking-[0.12em] text-[var(--accent)]">
                       Live
@@ -89,16 +89,16 @@ export default function Hero() {
 
                 <div className="dashboard-side space-y-3">
                   <div className="metric-card">
-                    <strong>2.6x</strong>
-                    <span>Engagement</span>
+                    <strong>01</strong>
+                    <span>Strategy</span>
                   </div>
                   <div className="metric-card">
-                    <strong>41ms</strong>
-                    <span>Page speed</span>
+                    <strong>02</strong>
+                    <span>Design</span>
                   </div>
                   <div className="metric-card">
-                    <strong>24/7</strong>
-                    <span>Support</span>
+                    <strong>03</strong>
+                    <span>Launch</span>
                   </div>
                 </div>
               </div>

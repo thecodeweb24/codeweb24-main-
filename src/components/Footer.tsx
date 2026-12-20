@@ -3,10 +3,10 @@ import BrandLogo from "./BrandLogo";
 
 const navItems = [
   { label: "Home", href: "/" },
-  { label: "Services", href: "/#services" },
+  { label: "Services", href: "/services" },
   { label: "Projects", href: "/projects" },
   { label: "Insights", href: "/insights" },
-  { label: "About", href: "/#about" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "/#contact" },
 ];
 
@@ -60,7 +60,11 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 border-t border-[var(--line)] pt-6 text-center text-sm text-[var(--muted)]">
-          © 2026 CODEWEB24. All rights reserved.
+          <span>© 2026 CODEWEB24. All rights reserved.</span>
+          <span className="mx-2" aria-hidden="true">·</span>
+          <Link href="/privacy" className="hover:text-[var(--text)]">Privacy</Link>
+          <span className="mx-2" aria-hidden="true">·</span>
+          <Link href="/terms" className="hover:text-[var(--text)]">Terms</Link>
         </div>
       </div>
     </footer>

@@ -1,0 +1,25 @@
+# CODEWEB24
+
+CODEWEB24 is a web design and software development company in Ahmedabad, Gujarat, India, delivering projects for businesses in Gujarat, across India, and worldwide.
+
+## Services
+- Website development
+- E-commerce website development
+- Custom web application development
+- Business automation
+- UI/UX and branding
+- Industry solutions
+- Hosting and maintenance
+
+## Main pages
+- https://codeweb24.vercel.app/
+- https://codeweb24.vercel.app/services
+- https://codeweb24.vercel.app/projects
+- https://codeweb24.vercel.app/about
+- https://codeweb24.vercel.app/insights
+- https://codeweb24.vercel.app/insights/business-website-planning
+
+## Contact
+- Email: thecodeweb24@gmail.com
+- Phone: +91 7567490201
+- Website: https://codeweb24.vercel.app/

@@ -3,7 +3,7 @@
 ## Audit snapshot
 
 - The project is a Next.js 15 App Router site deployable through Netlify or Vercel.
-- The public routes in this repository are the homepage (`/`), project listing (`/projects`), insights index (`/insights`), and a website-planning guide. Project data is fetched from the separate CODEWEB24 project portal.
+- Public content includes the homepage, projects index and dynamically generated project case studies, service pages, About, Insights, and legal pages. Project data is fetched from the separate CODEWEB24 project portal.
 - The project had shared, generic metadata, no sitemap or robots route, no structured business identity, and an unhelpful default 404 page.
 - There is no confirmed custom production domain, street address, social-profile URL, analytics ID, or Search Console account access in this repository.
 - A Google site-verification token is already present in the site configuration. Its presence does not prove that the property is verified.
@@ -14,7 +14,7 @@
 - Added distinct titles and descriptions, canonical URLs, Open Graph metadata, and Twitter card metadata for the homepage, projects, insights index, and planning guide.
 - Canonicals and sitemap URLs use `NEXT_PUBLIC_SITE_URL` when supplied, otherwise Netlify's primary `URL` or Vercel's production/deployment URL. Vercel preview deployments are marked noindex. No guessed custom domain is hard-coded.
 - Added `robots.txt` rules that allow search crawling and `OAI-SearchBot`, while disallowing `GPTBot` and `Google-Extended` model-training crawls. The search and training choices are independent.
-- Added an automatically generated XML sitemap for all four public routes. `lastmod` is intentionally omitted because the repository has no reliable page-update timestamps.
+- Added an automatically generated XML sitemap for public content and published project case studies. `lastmod` is intentionally omitted because the repository has no reliable page-update timestamps.
 - Added `Organization`, `WebSite`, and `WebPage` JSON-LD from verified public name, logo, email, phone, and visible service information, plus `Article` and `BreadcrumbList` data for the planning guide. No address, opening hours, social profiles, reviews, or ratings are invented.
 - Deploy Preview and branch deployments receive `noindex, nofollow`; the 404 page is also noindex.
 - Added a small, visible FAQ using only information already present on the site and an accessible, designed 404 page.
@@ -51,8 +51,24 @@ This is an intent-based plan, not a measured keyword-volume or difficulty report
 2. After deployment, open `/robots.txt` and `/sitemap.xml` on the real domain, then add the domain property in Google Search Console and submit `/sitemap.xml`. Confirm the existing Google verification token there.
 3. Add and verify the site in Bing Webmaster Tools; submit its sitemap. IndexNow can be added after the verified domain and key are available.
 4. Add real GA4/GTM IDs only if desired, then configure and test contact/WhatsApp conversion events. No placeholder tracking IDs were added.
-5. Provide verified social profile URLs, business address/service-area eligibility, and any project publication permissions before adding `sameAs`, local-business markup, location pages, or detailed case studies.
+5. Provide verified social profile URLs, business address/service-area eligibility, and project publication permissions before adding `sameAs`, local-business markup, location pages, or additional project-specific claims.
 6. Use Search Console queries and Keyword Planner data to refine priorities and measure impressions, clicks, and conversions after the site has been crawled.
+
+## Expanded implementation status
+
+- Added an indexable `/services` page and seven dedicated service routes for website development, e-commerce, custom web applications, business automation, UI/UX and branding, hosting and maintenance, and industry solutions.
+- Added `/about`, `/privacy`, and `/terms` routes.
+- Added unique titles, descriptions, canonicals, Open Graph metadata, and page-specific `Service` or descriptive page metadata across the new routes.
+- Added FAQPage JSON-LD for the homepage FAQs and `Service` plus `BreadcrumbList` JSON-LD for service pages.
+- Removed the unverified homepage metrics and testimonial presentation rather than retaining unsupported commercial claims.
+- Project data is fetched without caching so newly published CRM projects appear on page refresh.
+- Added responsive portfolio cards with website-preview-first images, logo fallback, branded placeholders, missing-image logging, and real-data case-study routes.
+- Added project case-study pages with overview, client/category/date, optional verified challenge/solution/services/technology fields, image gallery, live-project links, and related work. Fields absent from the CRM are not fabricated.
+- Updated the sitemap to include currently published project case studies.
+- Added privacy and terms links to the footer and updated navigation to link to real service and about routes.
+- Removed training-crawl disallow rules for a neutral search and AI-discovery posture.
+- Added `llms.txt` as an optional supplementary business-description resource.
+- The sitemap now includes the homepage, services, about, projects, insights, article, privacy, terms, and seven service pages.
 
 ## Reference guidance
 

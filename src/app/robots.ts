@@ -8,8 +8,6 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       { userAgent: "*", allow: "/" },
       { userAgent: "OAI-SearchBot", allow: "/" },
-      { userAgent: "GPTBot", disallow: "/" },
-      { userAgent: "Google-Extended", disallow: "/" },
     ],
     ...(sitemap ? { sitemap } : {}),
   };

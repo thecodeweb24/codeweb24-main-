@@ -4,36 +4,43 @@ const services = [
     desc: "Modern, responsive websites designed around your business goals, audience, and conversion strategy.",
     icon: "◫",
     wide: true,
+    slug: "website-development",
   },
   {
     title: "E-Commerce",
     desc: "Online shopping experiences built to help businesses sell and manage products with confidence.",
     icon: "◌",
+    slug: "e-commerce-development",
   },
   {
     title: "Industry Solutions",
     desc: "Tailored digital systems for specific business requirements, workflows, and service models.",
     icon: "△",
+    slug: "industry-solutions",
   },
   {
     title: "Custom Web Apps",
     desc: "Purpose-built applications for unique workflows, dashboards, and operational business needs.",
     icon: "▣",
+    slug: "custom-web-applications",
   },
   {
     title: "Business Automation",
     desc: "Practical tools that reduce repetitive work and streamline operations across the business.",
     icon: "◎",
+    slug: "business-automation",
   },
   {
     title: "UI/UX & Branding",
     desc: "Thoughtful interfaces and visual identities that help brands feel more distinctive and trustworthy.",
     icon: "✦",
+    slug: "ui-ux-branding",
   },
   {
     title: "Hosting & Maintenance",
     desc: "Ongoing support to keep websites secure, reliable, high-performing, and easy to update.",
     icon: "◍",
+    slug: "hosting-maintenance",
   },
 ];
 
@@ -67,8 +74,8 @@ export default function Services() {
               <div className="service-icon" aria-hidden="true">{service.icon}</div>
               <h3>{service.title}</h3>
               <p>{service.desc}</p>
-              <a href="#contact" className="link-row">
-                Discuss this service →
+              <a href={`/services/${service.slug}`} className="link-row">
+                Explore this service →
               </a>
             </article>
           ))}
